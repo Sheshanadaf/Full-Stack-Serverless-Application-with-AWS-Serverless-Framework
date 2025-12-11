@@ -36,8 +36,7 @@ This application demonstrates **CRUD operations** running entirely on Lambda.
 
 ```bash
 # Clone the repository
-git clone <YOUR_REPO_URL>
-cd <YOUR_REPO_DIRECTORY>
+git clone https://github.com/Sheshanadaf/Full-Stack-Serverless-Application-with-AWS-Serverless-Framework.git
 
 # Initialize Serverless Framework
 serverless
