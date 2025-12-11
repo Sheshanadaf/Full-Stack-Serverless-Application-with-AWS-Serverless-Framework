@@ -1,69 +1,102 @@
-<!--
-title: 'AWS Simple HTTP Endpoint example in NodeJS'
-description: 'This template demonstrates how to make a simple HTTP API with Node.js running on AWS Lambda and API Gateway using the Serverless Framework.'
-layout: Doc
-framework: v4
-platform: AWS
-language: nodeJS
-authorLink: 'https://github.com/serverless'
-authorName: 'Serverless, Inc.'
-authorAvatar: 'https://avatars1.githubusercontent.com/u/13742415?s=200&v=4'
--->
+# Full-Stack Serverless Application with AWS & Serverless Framework
 
-# Serverless Framework Node HTTP API on AWS
+## Description
+Full serverless application demonstrating automation with **Serverless Framework** on AWS.  
+This project uses **API Gateway, Lambda, and DynamoDB**, with all infrastructure automatically provisioned via **CloudFormation**, reducing manual setup and simplifying deployments.
 
-This template demonstrates how to make a simple HTTP API with Node.js running on AWS Lambda and API Gateway using the Serverless Framework.
+Automating serverless deployments using the Serverless Framework is a game-changer!  
+With the framework, we can reduce complex CloudFormation YAML from ~1000 lines to just 50 lines, as the framework generates all the underlying infrastructure code automatically.
 
-This template does not include any kind of persistence (database). For more advanced examples, check out the [serverless/examples repository](https://github.com/serverless/examples/) which includes Typescript, Mongo, DynamoDB and other examples.
+This application demonstrates **CRUD operations** running entirely on Lambda.
 
-## Usage
+---
 
-### Deployment
+## Prerequisites
 
-In order to deploy the example, you need to run the following command:
+1. **AWS Account**  
+   - Create an IAM user with Administrator Access.
 
-```
-serverless deploy
-```
+2. **Node.js & NPM**  
+   - Install Node.js from [https://nodejs.org](https://nodejs.org).
 
-After running deploy, you should see output similar to:
+3. **Serverless Framework**  
+   ```bash
+   npm install -g serverless
+   ```
 
-```
-Deploying "serverless-http-api" to stage "dev" (us-east-1)
+4. **AWS CLI**  
+   - Configure AWS CLI and create a profile for the IAM user:  
+   ```bash
+   aws configure --profile myProfile
+   ```
 
-✔ Service deployed to stack serverless-http-api-dev (91s)
+---
 
-endpoint: GET - https://xxxxxxxxxx.execute-api.us-east-1.amazonaws.com/
-functions:
-  hello: serverless-http-api-dev-hello (1.6 kB)
-```
+## Setup Steps (Copy & Paste Commands)
 
-_Note_: In current form, after deployment, your API is public and can be invoked by anyone. For production deployments, you might want to configure an authorizer. For details on how to do that, refer to [HTTP API (API Gateway V2) event docs](https://www.serverless.com/framework/docs/providers/aws/events/http-api).
+```bash
+# Clone the repository
+git clone <YOUR_REPO_URL>
+cd <YOUR_REPO_DIRECTORY>
 
-### Invocation
+# Initialize Serverless Framework
+serverless
+# When prompted, select a Node.js template
 
-After successful deployment, you can call the created application via HTTP:
+# Package the application
+serverless package
 
-```
-curl https://xxxxxxx.execute-api.us-east-1.amazonaws.com/
-```
+# Optional: Login to Serverless Dashboard
+serverless login
 
-Which should result in response similar to:
+# Update serverless.yml with app name and org name from the dashboard
 
-```json
-{ "message": "Go Serverless v4! Your function executed successfully!" }
-```
+# Deploy the application
+serverless deploy --aws-profile myProfile
 
-### Local development
-
-The easiest way to develop and test your function is to use the `dev` command:
-
-```
-serverless dev
+# Remove the deployed application (if needed)
+serverless remove --aws-profile myProfile
 ```
 
-This will start a local emulator of AWS Lambda and tunnel your requests to and from AWS Lambda, allowing you to interact with your function as if it were running in the cloud.
+---
 
-Now you can invoke the function as before, but this time the function will be executed locally. Now you can develop your function locally, invoke it, and see the results immediately without having to re-deploy.
+## File Structure
 
-When you are done developing, don't forget to run `serverless deploy` to deploy the function to the cloud.
+| File | Description |
+|------|------------|
+| `api.js` | Lambda function code performing CRUD operations |
+| `serverless.yml` | Infrastructure configuration and Lambda setup |
+| `serverless_prev.yml` | Reference for splitting CRUD operations into multiple Lambdas |
+
+**Notes:**  
+- You can create separate Lambdas for each CRUD operation if needed.  
+- This application demonstrates CRUD in a single Lambda but can be extended to multiple Lambdas.
+
+---
+
+## Key Benefits
+
+- **Full automation**: No manual infrastructure setup required  
+- **Minimal YAML**: Reduce 1000+ lines of CloudFormation to ~50 lines  
+- **CRUD-ready**: Perform create, read, update, delete operations directly on Lambda  
+- **Serverless Dashboard**: Monitor function metrics and invocations  
+
+---
+
+## Architecture Overview
+
+```
++-------------+       +-----------+       +------------+
+| API Gateway | --->  |  Lambda   | --->  | DynamoDB   |
++-------------+       +-----------+       +------------+
+```
+
+**Components:**  
+- **API Gateway**: Handles HTTP requests  
+- **Lambda**: Executes CRUD logic  
+- **DynamoDB**: Stores application data  
+- **Serverless Framework**: Automates deployment and CloudFormation provisioning  
+
+---
+
+This project demonstrates how powerful serverless architectures can be when combined with the **Serverless Framework** for AWS automation.
