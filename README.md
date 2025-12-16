@@ -42,6 +42,8 @@ git clone https://github.com/Sheshanadaf/Full-Stack-Serverless-Application-with-
 serverless
 # When prompted, select a Node.js template
 
+# Open the cloned GitHub folder, copy the serverless.yml file, paste it into your newly created Serverless project, and replace the existing file when prompted.
+
 # Package the application
 serverless package
 
